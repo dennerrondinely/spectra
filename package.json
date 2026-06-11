@@ -1,0 +1,120 @@
+{
+  "name": "spectra",
+  "displayName": "Spectra",
+  "description": "Visualize specs, plans and tasks from SDD projects",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "icon": "resources/spectra-icon.png",
+  "activationEvents": ["workspaceContains:specs", "workspaceContains:.ai"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "spectra",
+          "title": "Spectra",
+          "icon": "resources/spectra.svg"
+        }
+      ]
+    },
+    "views": {
+      "spectra": [
+        {
+          "id": "spectraExplorer",
+          "name": "Spectra"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "spectra.refresh",
+        "title": "Spectra: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "spectra.changeStatus",
+        "title": "Spectra: Change Status"
+      },
+      {
+        "command": "spectra.search",
+        "title": "Spectra: Search Specs",
+        "icon": "$(search)"
+      },
+      {
+        "command": "spectra.openFile",
+        "title": "Open"
+      },
+      {
+        "command": "spectra.copyRef",
+        "title": "Spectra: Copy Reference"
+      },
+      {
+        "command": "spectra.nextPhase",
+        "title": "Spectra: Next Phase",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "spectra.resolveClarity",
+        "title": "Spectra: Resolve Clarification",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "spectra.openKanban",
+        "title": "Spectra: Open Kanban",
+        "icon": "$(layout-panel-center)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "spectra.refresh",
+          "when": "view == spectraExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "spectra.search",
+          "when": "view == spectraExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "spectra.openKanban",
+          "when": "view == spectraExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "spectra.changeStatus",
+          "when": "viewItem == spec",
+          "group": "inline"
+        },
+        {
+          "command": "spectra.nextPhase",
+          "when": "viewItem == spec",
+          "group": "inline"
+        },
+        {
+          "command": "spectra.copyRef",
+          "when": "viewItem == spec",
+          "group": "1_actions"
+        },
+        {
+          "command": "spectra.resolveClarity",
+          "when": "viewItem == spec",
+          "group": "1_actions"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0"
+  }
+}
