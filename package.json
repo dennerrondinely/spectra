@@ -1,12 +1,20 @@
 {
-  "name": "spectra",
-  "displayName": "Spectra",
+  "name": "spectra-sdd",
+  "displayName": "Spectra SDD",
   "description": "Visualize specs, plans and tasks from SDD projects",
   "version": "0.1.0",
-  "engines": { "vscode": "^1.90.0" },
-  "categories": ["Other"],
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
   "icon": "resources/spectra-icon.png",
-  "activationEvents": ["workspaceContains:specs", "workspaceContains:.ai"],
+  "activationEvents": [
+    "workspaceContains:specs",
+    "workspaceContains:.ai"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "viewsContainers": {
@@ -110,11 +118,23 @@
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
+    "package": "vsce package",
     "vscode:prepublish": "npm run compile"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.9.2",
     "typescript": "^5.4.0"
-  }
+  },
+    "author": "Denner Rondinely",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dennerrondinely/spectra.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dennerrondinely/spectra/issues"
+  },
+  "homepage": "https://github.com/dennerrondinely/spectra#readme",
+  "publisher": "Denner"
 }
